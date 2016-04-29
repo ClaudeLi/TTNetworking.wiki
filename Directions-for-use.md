@@ -16,12 +16,11 @@
         NSLog(@"%@", error);
     }];
 
-
-   // 上传图片
+    // 上传图片
     CLImageModel *model = [[CLImageModel alloc] init];
     model.image = [UIImage imageNamed:@"imaged625f"];
     model.field = @"file";
-    [CLNetworkingManager uploadWithURLString:titleURL parameters:nil model:model progress:^(float writeKB, float totalKB) {
+    [CLNetworkingManager uploadWithURLString:urlString parameters:dic model:model progress:^(float writeKB, float totalKB) {
         NSLog(@"writeKB = %f, totalKB = %f", writeKB, totalKB);
     } succeed:^{
         NSLog(@"成功");
